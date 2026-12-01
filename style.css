@@ -176,3 +176,8 @@ footer .copy { color: var(--grey); text-align: right; }
 /* shown instead of the form to people who already subscribed */
 .card .subscribed { font-weight: 600; font-size: clamp(14px, 1.08vw, 16px); line-height: 1.5; margin: 0; max-width: none; }
 .card .subscribed a { font-weight: 400; color: inherit; text-decoration: underline; text-underline-offset: 3px; margin-left: 6px; white-space: nowrap; }
+
+/* subscribe form: reserve its height, then fade + slide in when beehiiv has loaded it */
+.bh-form { min-height: 49px; opacity: 0; transform: translateY(8px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.bh-form.ready { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .bh-form { transition: none; transform: none; } }

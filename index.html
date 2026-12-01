@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <div class="frame">
@@ -74,14 +74,21 @@
     s.setAttribute('data-beehiiv-form', '922df0b5-70d6-41e8-b263-df79403c585f');
     box.appendChild(s);
   }
-  if (isSubscribed()) { done.hidden = false; } else { loadForm(); }
+  /* fade the form in once beehiiv's iframe has loaded, instead of popping in */
+  function reveal() { box.classList.add('ready'); }
+  new MutationObserver(function (m, obs) {
+    var f = box.querySelector('iframe');
+    if (f) { obs.disconnect(); f.addEventListener('load', function () { setTimeout(reveal, 250); }); }
+  }).observe(box, { childList: true, subtree: true });
+  setTimeout(reveal, 5000); /* safety net: never leave the form invisible */
+  if (isSubscribed()) { done.hidden = false; box.style.display = 'none'; } else { loadForm(); }
   document.getElementById('resub').addEventListener('click', function (e) {
     e.preventDefault();
     var host = location.hostname, parts = host.split('.');
     [host, '.' + host, '.' + parts.slice(-2).join('.'), ''].forEach(function (d) {
       document.cookie = KEY + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
     });
-    done.hidden = true; loadForm();
+    done.hidden = true; box.style.display = ''; loadForm();
   });
 })();
 </script>
