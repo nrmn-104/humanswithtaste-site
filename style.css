@@ -60,6 +60,8 @@ footer .copy { color: var(--grey); text-align: right; }
   letter-spacing: -0.035em;
 }
 .headline span { display: block; position: relative; z-index: 3; }
+/* headline overlaps the card visually; let clicks fall through to the form */
+.headline, .headline span { pointer-events: none; }
 .l1 { padding-left: 15%; }
 .l2 { padding-left: 10%; }
 .l3 { margin-top: .78em; width: max-content; }
