@@ -35,7 +35,7 @@ nav a.link:hover, nav a.link[aria-current] { text-decoration: underline; text-un
 .pill:hover { transform: translateY(-2px); }
 
 footer {
-  display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
   padding: 0 var(--pad) clamp(16px, 3vh, 32px);
   font-size: 14px; line-height: 1.45;
 }
