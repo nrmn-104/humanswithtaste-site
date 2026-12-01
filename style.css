@@ -33,6 +33,7 @@ nav a.link:hover, nav a.link[aria-current] { text-decoration: underline; text-un
   transition: transform .15s ease;
 }
 .pill:hover { transform: translateY(-2px); }
+.pill .ne { width: .72em; height: .72em; margin-left: 4px; vertical-align: -.02em; }
 
 footer {
   display: flex; justify-content: space-between; align-items: center; gap: 16px;
@@ -164,6 +165,26 @@ footer .copy { color: var(--grey); text-align: right; }
 @media (max-width: 420px) {
   nav .link { display: none; }
   nav .link.keep { display: inline; }
+}
+
+/* ---------- Phone: more air, scrolling is fine ---------- */
+@media (max-width: 600px) {
+  header { padding: 18px 20px; gap: 12px; }
+  header .logo img { height: 44px; }
+  nav { gap: 16px; }
+  nav a { font-size: 14px; }
+  .pill { padding: 9px 16px; }
+  .hero { padding: 28px 20px 48px; }
+  .stage { font-size: clamp(40px, 12.2vw, 64px); }
+  .headline { line-height: .95; }
+  .card { margin-top: 40px; padding: 28px 24px 30px; }
+  .card p.pitch { margin-bottom: 22px; }
+  .card .subscribed { font-size: 15px; }
+  .card .subscribed a { display: table; margin: 10px 0 0; }
+  .why { margin-top: 36px; }
+  footer { padding: 28px 20px 32px; border-top: 1px solid rgba(17,17,17,.12); margin: 0 20px; padding-left: 0; padding-right: 0; gap: 10px; }
+  footer .meta { flex-wrap: wrap; gap: 6px 12px; }
+  footer .slash { font-size: 20px; }
 }
 
 /* Short laptop screens: slightly tighter card text */
