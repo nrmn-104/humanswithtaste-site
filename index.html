@@ -74,12 +74,14 @@
     s.setAttribute('data-beehiiv-form', '922df0b5-70d6-41e8-b263-df79403c585f');
     box.appendChild(s);
   }
-  /* fade the form in once beehiiv's iframe has loaded, instead of popping in */
-  function reveal() { box.classList.add('ready'); }
-  new MutationObserver(function (m, obs) {
-    var f = box.querySelector('iframe');
-    if (f) { obs.disconnect(); f.addEventListener('load', function () { setTimeout(reveal, 250); }); }
-  }).observe(box, { childList: true, subtree: true });
+  /* fade the form in once beehiiv has actually styled and sized it, instead of popping in.
+     The iframe 'load' fires ~300ms before beehiiv applies its styles, so wait for its 'beehiiv:styles' message. */
+  var revealed = false;
+  function reveal() { if (!revealed) { revealed = true; box.classList.add('ready'); } }
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (d && d.type === 'beehiiv:styles' && !revealed) { setTimeout(function () { requestAnimationFrame(reveal); }, 150); }
+  });
   setTimeout(reveal, 5000); /* safety net: never leave the form invisible */
   if (isSubscribed()) { done.hidden = false; box.style.display = 'none'; } else { loadForm(); }
   document.getElementById('resub').addEventListener('click', function (e) {
