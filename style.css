@@ -172,3 +172,7 @@ footer .copy { color: var(--grey); text-align: right; }
   .card h2 { margin-bottom: 8px; }
   .signup input, .signup button { padding-top: 10px; padding-bottom: 10px; }
 }
+
+/* shown instead of the form to people who already subscribed */
+.card .subscribed { font-weight: 600; font-size: clamp(14px, 1.08vw, 16px); line-height: 1.5; margin: 0; max-width: none; }
+.card .subscribed a { font-weight: 400; color: inherit; text-decoration: underline; text-underline-offset: 3px; margin-left: 6px; white-space: nowrap; }

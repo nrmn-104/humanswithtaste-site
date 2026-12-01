@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <div class="frame">
@@ -40,7 +40,8 @@
     <div class="card" id="join">
       <p class="pitch">We're building the place for marketing leaders to explore the AI shift, through insights, events and collaborations.</p>
       <!-- beehiiv subscribe form "New subscribe form" (edit its look in beehiiv > Subscribers > Subscribe forms) -->
-      <div class="bh-form"><script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="922df0b5-70d6-41e8-b263-df79403c585f"></script></div>
+      <div class="bh-form" id="bh-form"></div>
+        <p class="subscribed" id="subscribed" hidden>You're subscribed. See you in your inbox. <a href="#" id="resub">Use another email</a></p>
     </div>
 
     <a class="why" href="https://hwt.beehiiv.com/p/we-are-humans-with-taste">
@@ -60,6 +61,30 @@
   </footer>
 
 </div>
+<script>
+/* beehiiv hides its form for anyone who already subscribed (cookie bhv_<pub>_subscribed).
+   Show a confirmation instead of an empty card, and let people sign up another email. */
+(function () {
+  var KEY = 'bhv_5b146d28-e8d7-44cf-9a3b-aa35a7d98496_subscribed';
+  var box = document.getElementById('bh-form'), done = document.getElementById('subscribed');
+  function isSubscribed() { return document.cookie.split(';').some(function (c) { return c.trim().indexOf(KEY + '=') === 0; }); }
+  function loadForm() {
+    var s = document.createElement('script');
+    s.async = true; s.src = 'https://subscribe-forms.beehiiv.com/v3/loader.js';
+    s.setAttribute('data-beehiiv-form', '922df0b5-70d6-41e8-b263-df79403c585f');
+    box.appendChild(s);
+  }
+  if (isSubscribed()) { done.hidden = false; } else { loadForm(); }
+  document.getElementById('resub').addEventListener('click', function (e) {
+    e.preventDefault();
+    var host = location.hostname, parts = host.split('.');
+    [host, '.' + host, '.' + parts.slice(-2).join('.'), ''].forEach(function (d) {
+      document.cookie = KEY + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
+    });
+    done.hidden = true; loadForm();
+  });
+})();
+</script>
 <script type="text/javascript" async src="https://subscribe-forms.beehiiv.com/attribution.js"></script>
 </body>
 </html>
