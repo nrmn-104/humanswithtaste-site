@@ -36,8 +36,20 @@
       </div>
     </div>
     <figure>
-      <img src="assets/event_01.jpg" alt="Guests at a Humans With Taste event, seen from above">
+      <img id="thanks-photo" src="assets/thanks_01.jpg" alt="A talk at a Humans With Taste event, shot on film">
     </figure>
+    <script>
+      (function () {
+        var photos = [
+          ["assets/thanks_01.jpg", "A talk at a Humans With Taste event, shot on film", "50% 50%"],
+          ["assets/thanks_02.jpg", "Guests talking at a Humans With Taste event, shot on film", "50% 12%"],
+          ["assets/thanks_03.jpg", "Guests and a DJ at a Humans With Taste event, shot on film", "50% 50%"]
+        ];
+        var p = photos[Math.floor(Math.random() * photos.length)];
+        var img = document.getElementById("thanks-photo");
+        img.src = p[0]; img.alt = p[1]; img.style.objectPosition = p[2];
+      })();
+    </script>
   </main>
 
   <footer>
