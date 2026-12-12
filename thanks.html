@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You're in · Humans With Taste</title>
 <meta name="robots" content="noindex">
+<script>
+/* People who signed up with the form on /map/ (flag set there, valid 1 hour) get the map thanks page with the PDF. */
+try { var t = +localStorage.getItem('hwt_map_signup'); if (t && Date.now() - t < 3600000) { location.replace('/map/thanks/'); } } catch (e) {}
+</script>
 <meta name="description" content="The taste era of marketing. Humans With Taste is a curated community for marketing and growth leaders going through marketing's AI shift.">
 <meta property="og:title" content="About Humans With Taste">
 <meta property="og:image" content="https://www.humanswithtaste.com/assets/og_image.jpg">

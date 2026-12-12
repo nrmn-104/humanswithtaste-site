@@ -1,0 +1,91 @@
+/* The AI Marketing Map (/map/ and /map/thanks/). Builds on /style.css. */
+
+.map {
+  flex: 1; width: 100%; max-width: 1180px; margin: 0 auto;
+  padding: clamp(16px, 3vh, 40px) var(--pad) clamp(48px, 8vh, 96px);
+}
+.map section { margin-top: clamp(56px, 9vh, 104px); }
+.map h2 { font-weight: 700; font-size: clamp(28px, 3.2vw, 44px); line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 20px; }
+.map h3 { font-weight: 600; font-size: 18px; line-height: 1.35; letter-spacing: -0.01em; margin-bottom: 4px; }
+.map p { font-size: 16px; line-height: 1.6; }
+
+/* Hero */
+.map .map-hero { margin-top: 0; }
+.kicker { font-weight: 600; font-size: 13px !important; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); margin-bottom: 14px; }
+.map-hero h1 { font-weight: 800; font-size: clamp(44px, 6.6vw, 96px); line-height: .95; letter-spacing: -0.035em; margin-bottom: clamp(16px, 2.6vh, 28px); }
+.map-hero .sub { font-weight: 600; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.4; letter-spacing: -0.01em; max-width: 30em; }
+.map-hero .intro { margin-top: 10px; max-width: 38em; color: var(--ink); }
+.cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: clamp(22px, 3.4vh, 36px); }
+.pill.dark { background: var(--ink); color: var(--bg); }
+
+/* Poster */
+.poster { margin-top: clamp(32px, 5vh, 56px); }
+.poster a { display: block; line-height: 0; box-shadow: 0 0 0 1px rgba(17,17,17,.12); transition: box-shadow .2s ease; }
+.poster a:hover { box-shadow: 0 0 0 2px var(--ink); }
+.poster img { width: 100%; height: auto; display: block; }
+.poster figcaption { font-size: 14px; color: var(--grey); margin-top: 10px; }
+
+/* Findings */
+.findings .lead { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; max-width: 40em; margin-bottom: 28px; }
+.findings ol { list-style: none; border-top: 2px solid var(--ink); }
+.findings li {
+  display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 8px clamp(20px, 3vw, 48px);
+  align-items: start; padding: 24px 0; border-bottom: 1px solid rgba(17,17,17,.16);
+}
+.findings .stat { font-weight: 800; font-size: clamp(36px, 4vw, 54px); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.findings li > div { padding-top: 6px; }
+.findings li p { max-width: 44em; }
+.findings .note { font-size: 14px; color: var(--grey); margin-top: 14px; max-width: 50em; }
+
+/* Report signup: the lime card, as on the home page */
+.report-card {
+  background: var(--lime); padding: clamp(28px, 4vw, 56px);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px clamp(24px, 4vw, 64px); align-items: start;
+}
+.report-card h2 { grid-column: 1; margin-bottom: 8px; }
+.report-card p { grid-column: 1; max-width: 32em; }
+.report-card .how { margin-top: 10px; font-weight: 600; }
+.report-card .bh-form, .report-card .subscribed { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.report-card .subscribed { font-weight: 600; font-size: 16px; line-height: 1.6; margin: 0; max-width: none; }
+.report-card .subscribed a { color: inherit; }
+.report-card .subscribed .dl { display: inline-block; margin: 10px 0; background: var(--ink); color: var(--bg); padding: 11px 24px; border-radius: 999px; text-decoration: none; }
+.report-card .subscribed #resub { display: block; font-weight: 400; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Method */
+.method ul { list-style: none; max-width: 52em; }
+.method li { position: relative; padding: 0 0 12px 22px; font-size: 16px; line-height: 1.6; }
+.method li::before { content: ""; position: absolute; left: 0; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+
+/* Corrections */
+.fix { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 5vw, 80px); align-items: start; border-top: 2px solid var(--ink); padding-top: clamp(28px, 4vh, 44px); }
+.fix-text p { max-width: 28em; }
+.fix-text .alt { margin-top: 12px; font-size: 14px; color: var(--grey); }
+.fix-text .alt a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+.fix-form { background: #FFFFFF; padding: clamp(18px, 2.4vw, 32px); min-height: 200px; }
+.fix-form iframe { display: block; }
+
+/* ---------- Map thanks page ---------- */
+.mapthanks .dl-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin: clamp(20px, 3vh, 30px) 0 clamp(18px, 2.6vh, 26px); }
+.mapthanks .dl-row .pill { font-size: 17px; padding: 14px 30px; }
+.mapthanks .small { font-size: 14px; color: var(--grey); }
+.mapthanks figure a { display: block; line-height: 0; box-shadow: 0 0 0 1px rgba(17,17,17,.12); }
+.mapthanks figure img { width: 100%; height: auto; max-height: none; object-fit: contain; }
+
+/* ---------- Tablet and phone ---------- */
+@media (max-width: 960px) {
+  .report-card { grid-template-columns: 1fr; }
+  .report-card .bh-form, .report-card .subscribed { grid-column: 1; grid-row: auto; margin-top: 18px; }
+  .fix { grid-template-columns: 1fr; }
+  .mapthanks figure { max-width: 520px; }
+}
+@media (max-width: 600px) {
+  .map { padding: 20px 20px 56px; }
+  .map section { margin-top: 56px; }
+  .map-hero h1 { font-size: clamp(40px, 12.4vw, 64px); }
+  .findings li { grid-template-columns: 1fr; padding: 20px 0; }
+  .findings .stat { font-size: 40px; margin-bottom: 4px; }
+  .findings li > div { padding-top: 0; }
+  .report-card { padding: 28px 22px 30px; margin: 0 -4px; }
+  .fix-form { padding: 14px 12px; margin: 0 -4px; }
+  .cta-row .pill { padding: 11px 22px; }
+}
