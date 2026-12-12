@@ -106,12 +106,14 @@
         <p class="how">Subscribe to the Humans With Taste newsletter to get full access.</p>
         <!-- beehiiv subscribe form "New subscribe form" (same form as the home page). Its success redirect goes to /thanks.html,
              which sends people who used this form on to /map/thanks/ (see the hwt_map_signup flag below and in thanks.html). -->
+        <div class="signup-box">
         <div class="bh-form" id="bh-form"></div>
         <ul class="perks">
           <li>New research like this map</li>
           <li>Bi-weekly AI marketing updates</li>
           <li>Invites to our events</li>
         </ul>
+        </div>
         <p class="subscribed" id="subscribed" hidden>You're already on the list. <a class="dl" href="/assets/map/ai-marketing-map-2026-12.pdf" download data-umami-event="map-pdf-download-subscribed">Download the PDF (9 MB)</a> <a href="#" id="resub">Use another email</a></p>
       </div>
     </section>
@@ -170,14 +172,14 @@
     if (d && d.type === 'beehiiv:styles' && !revealed) { setTimeout(function () { requestAnimationFrame(reveal); }, 150); }
   });
   setTimeout(reveal, 5000);
-  if (isSubscribed()) { done.hidden = false; box.style.display = 'none'; } else { loadForm(); }
+  if (isSubscribed()) { done.hidden = false; box.parentNode.style.display = 'none'; } else { loadForm(); }
   document.getElementById('resub').addEventListener('click', function (e) {
     e.preventDefault();
     var host = location.hostname, parts = host.split('.');
     [host, '.' + host, '.' + parts.slice(-2).join('.'), ''].forEach(function (d) {
       document.cookie = KEY + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (d ? '; domain=' + d : '');
     });
-    done.hidden = true; box.style.display = ''; loadForm();
+    done.hidden = true; box.parentNode.style.display = ''; loadForm();
   });
 
   /* The beehiiv form redirects to /thanks.html after signup. When someone types into the form on THIS page,
