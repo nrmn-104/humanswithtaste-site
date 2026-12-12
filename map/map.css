@@ -26,13 +26,22 @@
 .poster figcaption { font-size: 14px; color: var(--grey); margin-top: 10px; }
 
 /* Findings */
-.findings .lead { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; max-width: 40em; margin-bottom: 28px; }
+.findings .lead-row { display: flex; align-items: center; gap: clamp(20px, 3vw, 40px); margin-bottom: 32px; }
+.findings .market-circle {
+  flex: 0 0 auto; width: clamp(150px, 16vw, 200px); aspect-ratio: 1; border-radius: 50%;
+  background: var(--lime, #E8F542); color: #111; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+}
+.findings .market-circle .big { font-weight: 800; font-size: clamp(30px, 3.2vw, 42px); line-height: 1; letter-spacing: -0.03em; }
+.findings .market-circle .small { font-size: 14px; font-weight: 600; margin-top: 6px; }
+.findings .lead { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; max-width: 40em; margin: 0; }
 .findings ol { list-style: none; border-top: 2px solid var(--ink); }
 .findings li {
   display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 8px clamp(20px, 3vw, 48px);
   align-items: start; padding: 24px 0; border-bottom: 1px solid rgba(17,17,17,.16);
 }
-.findings .stat { font-weight: 800; font-size: clamp(36px, 4vw, 54px); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.findings .stat { font-weight: 800; font-size: clamp(36px, 4vw, 54px); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; justify-self: start; }
+.findings .stat { background: linear-gradient(transparent 12%, var(--lime, #E8F542) 12%, var(--lime, #E8F542) 92%, transparent 92%); padding: 0 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .findings li > div { padding-top: 6px; }
 .findings li p { max-width: 44em; }
 .findings .note { font-size: 14px; color: var(--grey); margin-top: 14px; max-width: 50em; }
@@ -84,6 +93,8 @@
   .map-hero h1 { font-size: clamp(40px, 12.4vw, 64px); }
   .findings li { grid-template-columns: 1fr; padding: 20px 0; }
   .findings .stat { font-size: 40px; margin-bottom: 4px; }
+  .findings .lead-row { flex-direction: column; align-items: flex-start; }
+  .findings .market-circle { width: 150px; }
   .findings li > div { padding-top: 0; }
   .report-card { padding: 28px 22px 30px; margin: 0 -4px; }
   .fix-form { padding: 14px 12px; margin: 0 -4px; }
