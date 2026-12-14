@@ -60,7 +60,7 @@
 .teaser h3 { margin-top: 14px; }
 .teaser p { font-size: 15px; color: var(--grey); }
 .teaser .more, .findings .chart-link { display: inline-block; margin-top: 8px; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
-.teaser:hover .more { text-decoration-color: var(--lime); }
+.inside-cta { margin-top: 28px; }
 
 /* Report signup: the lime card, as on the home page */
 .report-card {
