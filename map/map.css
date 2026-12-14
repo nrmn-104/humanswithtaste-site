@@ -46,6 +46,22 @@
 .findings li p { max-width: 44em; }
 .findings .note { font-size: 14px; color: var(--grey); margin-top: 14px; max-width: 50em; }
 
+/* Inside the report: cropped chart previews */
+.inside-sub { max-width: 44em; margin-bottom: 28px; }
+.teasers { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 32px); }
+.teaser { display: block; color: inherit; text-decoration: none; }
+.teaser .shot {
+  position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #fff;
+  box-shadow: 0 0 0 1px rgba(17,17,17,.12); transition: box-shadow .2s ease;
+}
+.teaser .shot img { width: 100%; height: auto; display: block; }
+.teaser .shot::after { content: ""; position: absolute; inset: 40% 0 0 0; background: linear-gradient(rgba(245,243,237,0), var(--bg) 92%); }
+.teaser:hover .shot { box-shadow: 0 0 0 2px var(--ink); }
+.teaser h3 { margin-top: 14px; }
+.teaser p { font-size: 15px; color: var(--grey); }
+.teaser .more, .findings .chart-link { display: inline-block; margin-top: 8px; font-weight: 600; font-size: 14px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.teaser:hover .more { text-decoration-color: var(--lime); }
+
 /* Report signup: the lime card, as on the home page */
 .report-card {
   background: var(--lime); padding: clamp(28px, 4vw, 56px);
@@ -54,13 +70,40 @@
 .report-card h2 { grid-column: 1; margin-bottom: 8px; }
 .report-card p { grid-column: 1; max-width: 32em; }
 .report-card .how { margin-top: 10px; font-weight: 600; }
-.report-card .signup-box, .report-card .subscribed { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.report-card .whats { margin-top: 4px; font-weight: 600; }
+.report-card .contents { grid-column: 1; list-style: none; margin: 6px 0 0; padding: 0; font-size: 15px; line-height: 1.75; }
+.report-card .contents li { position: relative; padding-left: 18px; }
+.report-card .contents li::before { content: ""; position: absolute; left: 0; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
+.report-card .report-side { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+.report-card .pages { position: relative; height: 190px; margin: 0 auto 28px; width: 300px; max-width: 100%; }
+.report-card .pages img { position: absolute; top: 10px; left: 50%; width: 132px; height: auto; margin-left: -66px; box-shadow: 0 6px 18px rgba(17,17,17,.18); border: 1px solid rgba(17,17,17,.12); }
+.report-card .pages img:nth-child(1) { transform: translateX(-92px) rotate(-8deg); }
+.report-card .pages img:nth-child(2) { transform: translateX(92px) rotate(8deg); }
+.report-card .pages img:nth-child(3) { transform: translateY(-6px); }
 .report-card .perks { list-style: none; margin: 12px 0 0 4px; padding: 0; font-size: 13px; line-height: 1.7; }
 .report-card .perks li::before { content: "\2713"; font-weight: 700; margin-right: 8px; }
 .report-card .subscribed { font-weight: 600; font-size: 16px; line-height: 1.6; margin: 0; max-width: none; }
 .report-card .subscribed a { color: inherit; }
 .report-card .subscribed .dl { display: inline-block; margin: 10px 0; background: var(--ink); color: var(--bg); padding: 11px 24px; border-radius: 999px; text-decoration: none; }
 .report-card .subscribed #resub { display: block; font-weight: 400; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+
+/* All startups (text version of the map) */
+.all details { border-top: 2px solid var(--ink); padding-top: clamp(20px, 3vh, 32px); }
+.all summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; }
+.all summary::-webkit-details-marker { display: none; }
+.all summary h2 { margin: 0; font-size: clamp(22px, 2.2vw, 30px); }
+.all .tog { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--ink); position: relative; }
+.all .tog::before, .all .tog::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; background: var(--ink); }
+.all .tog::after { transform: rotate(90deg); transition: transform .2s ease; }
+.all details[open] .tog::after { transform: rotate(0deg); }
+.all .all-note { font-size: 14px; color: var(--grey); margin: 14px 0 8px; }
+.all .layer { padding: 18px 0; border-bottom: 1px solid rgba(17,17,17,.16); }
+.all .layer h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.all h4 { font-size: 15px; font-weight: 600; margin: 12px 0 4px; }
+.all h3 span, .all h4 span { color: var(--grey); font-weight: 500; }
+.all .names { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.7; color: #3B3A36; }
+.all .names li { display: inline; }
+.all .names li:not(:last-child)::after { content: " · "; color: var(--grey); }
 
 /* Method */
 .method ul { list-style: none; max-width: 52em; }
@@ -85,7 +128,7 @@
 /* ---------- Tablet and phone ---------- */
 @media (max-width: 960px) {
   .report-card { grid-template-columns: 1fr; }
-  .report-card .signup-box, .report-card .subscribed { grid-column: 1; grid-row: auto; margin-top: 18px; }
+  .report-card .report-side { grid-column: 1; grid-row: auto; margin-top: 24px; }
   .fix { grid-template-columns: 1fr; }
   .mapthanks figure { max-width: 520px; }
 }
@@ -98,6 +141,8 @@
   .findings .lead-row { flex-direction: column; align-items: flex-start; }
   .findings .market-circle { width: 150px; }
   .findings li > div { padding-top: 0; }
+  .teasers { grid-template-columns: 1fr; }
+  .teaser .shot { aspect-ratio: 16 / 10; }
   .report-card { padding: 28px 22px 30px; margin: 0 -4px; }
   .fix-form { padding: 14px 12px; margin: 0 -4px; }
   .cta-row .pill { padding: 11px 22px; }
