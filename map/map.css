@@ -88,14 +88,14 @@
 .report-card .subscribed #resub { display: block; font-weight: 400; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
 
 /* All startups (text version of the map) */
-.all details { border-top: 2px solid var(--ink); padding-top: clamp(20px, 3vh, 32px); }
-.all summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; }
-.all summary::-webkit-details-marker { display: none; }
-.all summary h2 { margin: 0; font-size: clamp(22px, 2.2vw, 30px); }
-.all .tog { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--ink); position: relative; }
-.all .tog::before, .all .tog::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; background: var(--ink); }
-.all .tog::after { transform: rotate(90deg); transition: transform .2s ease; }
-.all details[open] .tog::after { transform: rotate(0deg); }
+.fold details { border-top: 2px solid var(--ink); padding-top: clamp(20px, 3vh, 32px); }
+.fold summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary h2 { margin: 0; font-size: clamp(22px, 2.2vw, 30px); }
+.fold .tog { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--ink); position: relative; }
+.fold .tog::before, .fold .tog::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px; background: var(--ink); }
+.fold .tog::after { transform: rotate(90deg); transition: transform .2s ease; }
+.fold details[open] .tog::after { transform: rotate(0deg); }
 .all .all-note { font-size: 14px; color: var(--grey); margin: 14px 0 8px; }
 .all .layer { padding: 18px 0; border-bottom: 1px solid rgba(17,17,17,.16); }
 .all .layer h3 { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
@@ -106,7 +106,7 @@
 .all .names li:not(:last-child)::after { content: " · "; color: var(--grey); }
 
 /* Method */
-.method ul { list-style: none; max-width: 52em; }
+.method ul { list-style: none; max-width: 52em; margin-top: 18px; }
 .method li { position: relative; padding: 0 0 12px 22px; font-size: 16px; line-height: 1.6; }
 .method li::before { content: ""; position: absolute; left: 0; top: .62em; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
 
