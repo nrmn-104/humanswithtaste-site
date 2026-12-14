@@ -148,3 +148,6 @@
   .fix-form { padding: 14px 12px; margin: 0 -4px; }
   .cta-row .pill { padding: 11px 22px; }
 }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+#report { scroll-margin-top: 24px; }

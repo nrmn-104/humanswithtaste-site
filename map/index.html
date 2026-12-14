@@ -157,7 +157,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css?v=10">
-<link rel="stylesheet" href="/map/map.css?v=4">
+<link rel="stylesheet" href="/map/map.css?v=5">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="beac59b1-ad65-4b03-b765-bb694c42054f"></script>
 </head>
 <body>
@@ -212,6 +212,41 @@
       <a class="pill dark inside-cta" href="#report">Get the full report <span aria-hidden="true">↓</span></a>
     </section>
 
+    <section class="report" id="report" aria-labelledby="report-h">
+      <div class="report-card">
+        <h2 id="report-h">Get the full report</h2>
+        <p class="whats">16 pages, as a PDF:</p>
+        <ul class="contents">
+          <li>The map in full size</li>
+          <li>Summary for marketing leaders</li>
+          <li>Where the funding goes, area by area</li>
+          <li>The 10 with the most funding, and the largest rounds</li>
+          <li>Agents, agency work, US vs Europe</li>
+          <li>The investors behind the rounds</li>
+          <li>How marketing suites and ad platforms move into AI</li>
+        </ul>
+        <p class="how">Subscribe to the Humans With Taste newsletter to get full access.</p>
+        <!-- beehiiv subscribe form "New subscribe form" (same form as the home page). Its success redirect goes to /thanks.html,
+             which sends people who used this form on to /map/thanks/ (see the hwt_map_signup flag below and in thanks.html). -->
+        <div class="report-side">
+        <div class="pages" aria-hidden="true">
+          <img src="/assets/map/page-areas.jpg" width="400" height="500" alt="" loading="lazy">
+          <img src="/assets/map/page-top10.jpg" width="400" height="500" alt="" loading="lazy">
+          <img src="/assets/map/page-summary.jpg" width="400" height="500" alt="" loading="lazy">
+        </div>
+        <div class="signup-box">
+        <div class="bh-form" id="bh-form"></div>
+        <ul class="perks">
+          <li>New research like this map</li>
+          <li>Bi-weekly AI marketing updates</li>
+          <li>Invites to our events</li>
+        </ul>
+        </div>
+        <p class="subscribed" id="subscribed" hidden>You're already on the list. <a class="dl" href="/assets/map/ai-marketing-map-2026-12.pdf" download data-umami-event="map-pdf-download-subscribed">Download the PDF (9 MB)</a> <a href="#" id="resub">Use another email</a></p>
+        </div>
+      </div>
+    </section>
+
     <section class="findings" aria-labelledby="findings-h">
       <h2 id="findings-h">Navigate the AI marketing space</h2>
       <div class="lead-row">
@@ -256,41 +291,6 @@
         </li>
       </ol>
       <p class="note">Shares are of the EUR 6B raised by the 280+ startups on the map. EUR 64B is our estimate, explained in the full report.</p>
-    </section>
-
-    <section class="report" id="report" aria-labelledby="report-h">
-      <div class="report-card">
-        <h2 id="report-h">Get the full report</h2>
-        <p class="whats">16 pages, as a PDF:</p>
-        <ul class="contents">
-          <li>The map in full size</li>
-          <li>Summary for marketing leaders</li>
-          <li>Where the funding goes, area by area</li>
-          <li>The 10 with the most funding, and the largest rounds</li>
-          <li>Agents, agency work, US vs Europe</li>
-          <li>The investors behind the rounds</li>
-          <li>How marketing suites and ad platforms move into AI</li>
-        </ul>
-        <p class="how">Subscribe to the Humans With Taste newsletter to get full access.</p>
-        <!-- beehiiv subscribe form "New subscribe form" (same form as the home page). Its success redirect goes to /thanks.html,
-             which sends people who used this form on to /map/thanks/ (see the hwt_map_signup flag below and in thanks.html). -->
-        <div class="report-side">
-        <div class="pages" aria-hidden="true">
-          <img src="/assets/map/page-areas.jpg" width="400" height="500" alt="" loading="lazy">
-          <img src="/assets/map/page-top10.jpg" width="400" height="500" alt="" loading="lazy">
-          <img src="/assets/map/page-summary.jpg" width="400" height="500" alt="" loading="lazy">
-        </div>
-        <div class="signup-box">
-        <div class="bh-form" id="bh-form"></div>
-        <ul class="perks">
-          <li>New research like this map</li>
-          <li>Bi-weekly AI marketing updates</li>
-          <li>Invites to our events</li>
-        </ul>
-        </div>
-        <p class="subscribed" id="subscribed" hidden>You're already on the list. <a class="dl" href="/assets/map/ai-marketing-map-2026-12.pdf" download data-umami-event="map-pdf-download-subscribed">Download the PDF (9 MB)</a> <a href="#" id="resub">Use another email</a></p>
-        </div>
-      </div>
     </section>
 
     <section class="method fold" aria-labelledby="method-h">
