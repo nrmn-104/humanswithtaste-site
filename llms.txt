@@ -4,15 +4,15 @@
 
 ## The AI Marketing Map (first edition, December 2026)
 
-- [The AI Marketing Map](https://www.humanswithtaste.com/map/): 288 AI startups in the US and Europe that build for marketing teams at consumer brands, grouped into 13 areas across eight layers (Understand, Create, Acquire, Engage, Convert, Measure, Operate, Unify). The page lists all 288 startups by area as text.
+- [The AI Marketing Map](https://www.humanswithtaste.com/map/): 280+ AI startups in the US and Europe that build for marketing teams at consumer brands, grouped into 13 areas across eight layers (Understand, Create, Acquire, Engage, Convert, Measure, Operate, Unify). The page lists all 280+ startups by area as text.
 
-Key findings (shares of the EUR 5.8B disclosed funding of the 288 startups):
+Key findings (shares of the EUR 6B disclosed funding of the 280+ startups):
 
-- Consumer research (18%) and video and audio (14%) take the largest shares of funding.
-- 20 of the 27 AI search and SEO startups were founded after ChatGPT.
+- Consumer research (17%) and video and audio (14%) take the largest shares of funding.
+- 21 of the 28 AI search and SEO startups were founded after ChatGPT.
 - 35% of the startups founded since 2023 sell an agentic product, against 12% of those founded before.
 - Paid media has the most startups (41) but 7% of the funding.
-- 12 startups with EUR 100M or more hold 40% of the funding. The typical startup has raised EUR 6.4M.
+- 13 startups with EUR 100M or more hold 41% of the funding. The typical startup has raised EUR 6.4M.
 
 Method: 994 AI marketing startups checked. On the map: AI is the product, sells to marketers at consumer brands in the US or Europe, raised a round since December 2022 or started in 2023 or later, disclosed at least EUR 1M. Funding is as disclosed, so every total is a minimum. Cite as: The AI Marketing Map, Humans With Taste, December 2026, humanswithtaste.com/map.
 
