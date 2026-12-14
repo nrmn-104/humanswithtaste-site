@@ -13,8 +13,8 @@
 .map .map-hero { margin-top: 0; }
 .kicker { font-weight: 600; font-size: 13px !important; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); margin-bottom: 14px; }
 .map-hero h1 { font-weight: 800; font-size: clamp(44px, 6.6vw, 96px); line-height: .95; letter-spacing: -0.035em; margin-bottom: clamp(16px, 2.6vh, 28px); }
-.map-hero .sub { font-weight: 600; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.4; letter-spacing: -0.01em; max-width: 30em; }
-.map-hero .intro { margin-top: 10px; max-width: 38em; color: var(--ink); }
+.map-hero .sub { font-weight: 600; font-size: clamp(18px, 1.7vw, 24px); line-height: 1.4; letter-spacing: -0.01em; max-width: 720px; }
+.map-hero .intro { margin-top: 10px; max-width: 720px; color: var(--ink); }
 .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: clamp(22px, 3.4vh, 36px); }
 .pill.dark { background: var(--ink); color: var(--bg); }
 
