@@ -24,7 +24,7 @@ header {
 }
 header .logo img { height: clamp(40px, 7vh, 68px); display: block; }
 nav { display: flex; align-items: center; gap: clamp(16px, 2.6vw, 40px); }
-nav a { text-decoration: none; font-weight: 500; font-size: 16px; }
+nav a { text-decoration: none; font-weight: 500; font-size: 16px; white-space: nowrap; }
 nav a.link:hover, nav a.link[aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 .pill {
   background: var(--lime); color: var(--ink);
@@ -173,6 +173,7 @@ footer .copy { color: var(--grey); text-align: right; }
   header .logo img { height: 44px; }
   nav { gap: 16px; }
   nav a { font-size: 14px; }
+  nav .lg { display: none; }
   .pill { padding: 9px 16px; }
   .hero { padding: 28px 20px 48px; }
   .stage { font-size: clamp(40px, 12.2vw, 64px); }
@@ -188,6 +189,21 @@ footer .copy { color: var(--grey); text-align: right; }
 }
 
 /* Short laptop screens: slightly tighter card text */
+/* Small phones: logo + Map + About + Newsletter on one row */
+@media (max-width: 420px) {
+  header { padding: 16px 16px; gap: 10px; }
+  header .logo img { height: 38px; }
+  nav { gap: 12px; }
+  nav a { font-size: 13px; }
+  .pill { padding: 8px 12px; }
+}
+@media (max-width: 350px) {
+  .pill .ne { display: none; }
+  header { padding: 14px 12px; }
+  header .logo img { height: 34px; }
+  .pill { padding: 8px 11px; }
+  nav { gap: 10px; }
+}
 @media (min-width: 961px) and (max-height: 780px) {
   .card p { font-size: 13.5px; line-height: 1.45; margin-bottom: 14px; }
   .card h2 { margin-bottom: 8px; }
